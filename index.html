@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="console">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <script>
+    try {
+      if (localStorage.getItem("smz-portfolio-mode") === "recruiter") {
+        document.documentElement.dataset.mode = "recruiter";
+        document.querySelector('meta[name="color-scheme"]').content = "light";
+      }
+      var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (document.documentElement.dataset.mode !== "recruiter" && !prefersReduced) {
+        document.documentElement.classList.add("is-booting");
+        setTimeout(function () {
+          document.documentElement.classList.remove("is-booting");
+        }, 2500);
+      }
+    } catch (e) {}
+  </script>
+
+  <title>SmZ // Muhammad Haitsam Izzuddin Azman — Backend &amp; AI Software Engineer</title>
+  <meta
+    name="description"
+    content="Portfolio and interactive CV of Muhammad Haitsam Izzuddin Azman (SmZ), Informatics student at ULBI Bandung focused on Backend Engineering, AI Engineering, Go (Golang), Google Cloud Platform, Gemini API, MongoDB, Katalon Studio QA, and two published Go books."
+  >
+  <meta name="author" content="Muhammad Haitsam Izzuddin Azman">
+  <meta name="theme-color" content="#09090b">
+
+  <!-- OpenGraph / Social Meta -->
+  <meta property="og:title" content="SmZ // Muhammad Haitsam Izzuddin Azman — Backend &amp; AI Software Engineer">
+  <meta
+    property="og:description"
+    content="Backend &amp; AI Engineer portfolio featuring Go (Golang), Google Cloud Platform, Gemini API, MongoDB, Katalon Studio QA, two published Go books, and direct PDF CV download."
+  >
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SmZ // Backend &amp; AI Software Engineer">
+  <meta
+    name="twitter:description"
+    content="Go, GCP, Gemini API, MongoDB, WebAR benchmarking, SDLC/QA, and two published Go engineering books."
+  >
+
+  <!-- Inline SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309090b' stroke='%2310b981' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='700' fill='%2310b981'%3E%3E_%3C/text%3E%3C/svg%3E"
+  >
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Tailwind CSS via CDN (optional utility layer; style.css remains self-sufficient offline) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+              mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+            },
+          },
+        },
+      };
+    }
+  </script>
+
+  <!-- Custom Console Styles & @media print Resume Layout -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- Console Boot Loader (only visible briefly in Console Mode when motion is allowed) -->
+  <div id="boot-loader" class="boot-loader no-print" aria-hidden="true">
+    <div class="boot-card" role="status" aria-live="polite" aria-label="Loading SmZ portfolio console">
+      <div class="boot-card-head">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-amber"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <span class="boot-title">smz@console // boot</span>
+        <button id="boot-skip-btn" type="button" class="boot-skip">Skip</button>
+      </div>
+      <div class="boot-card-body">
+        <p class="boot-line" data-boot-step="1"><span class="boot-ok">[OK]</span> loading profile.data</p>
+        <p class="boot-line" data-boot-step="2"><span class="boot-ok">[OK]</span> mounting interactive cli &amp; api</p>
+        <p class="boot-line" data-boot-step="3"><span class="boot-ok">[OK]</span> connecting gemini-ai assistant</p>
+        <div class="boot-bar" aria-hidden="true">
+          <div id="boot-bar-fill" class="boot-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Sticky Responsive Navbar -->
+  <header class="site-header no-print">
+    <div class="console-container header-inner">
+      <a href="#overview" class="site-logo" aria-label="SmZ portfolio home">
+        <span class="logo-mark" aria-hidden="true">&gt;_</span>
+        <span>smz.dev</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          id="menu-button"
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-expanded="false"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#overview" aria-current="page">Overview</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#publications">Books</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          id="mode-toggle"
+          type="button"
+          class="mode-toggle"
+          aria-pressed="false"
+          aria-label="Toggle Recruiter light view"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 2v6h6M8 13h8M8 17h6"/>
+          </svg>
+          <span class="toggle-label-short">Light View</span>
+          <span class="toggle-label-long">Recruiter View</span>
+        </button>
+
+        <a
+          id="nav-cv-link"
+          href="assets/docs/CV%20Sam.pdf"
+          download="CV-Muhammad-Haitsam-Izzuddin-Azman.pdf"
+          class="btn btn-primary btn-sm nav-print-btn"
+        >
+          Download CV
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ATS-Friendly Header (shown in Recruiter Mode and @media print) -->
+    <section id="recruiter-header" class="console-container recruiter-header" aria-label="Resume Summary"></section>
+
+    <!-- Hero Section: Split Layout -->
+    <section id="overview" class="hero-section">
+      <div class="console-container hero-grid">
+        <div id="hero-profile"></div>
+
+        <!-- Interactive Terminal & Live API Tab -->
+        <aside class="console-shell no-print" aria-label="Interactive developer console">
+          <div class="console-topbar">
+            <div class="console-topbar-left">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-amber"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span class="gemini-badge" title="Powered by Gemini AI via Cloudflare Worker">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/>
+                </svg>
+                <span>Gemini AI</span>
+              </span>
+            </div>
+
+            <div class="console-tabs" role="tablist" aria-label="Console views">
+              <button
+                id="tab-cli"
+                type="button"
+                role="tab"
+                class="console-tab"
+                aria-selected="true"
+                aria-controls="panel-cli"
+                tabindex="0"
+              >
+                CLI
+              </button>
+              <button
+                id="tab-api"
+                type="button"
+                role="tab"
+                class="console-tab"
+                aria-selected="false"
+                aria-controls="panel-api"
+                tabindex="-1"
+              >
+                GET /api/v1/profile
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab 1: Interactive CLI -->
+          <div id="panel-cli" class="console-panel" role="tabpanel" aria-labelledby="tab-cli">
+            <div
+              id="cli-output"
+              class="cli-output"
+              role="log"
+              aria-live="polite"
+              aria-label="Terminal output"
+            ></div>
+
+            <div class="cli-quickbar" aria-label="Quick terminal commands">
+              <button type="button" class="cli-chip" data-cmd="help">help</button>
+              <button type="button" class="cli-chip" data-cmd="whoami">whoami</button>
+              <button type="button" class="cli-chip" data-cmd="experience">experience</button>
+              <button type="button" class="cli-chip" data-cmd="projects">projects</button>
+              <button type="button" class="cli-chip" data-cmd="stack">stack</button>
+              <button type="button" class="cli-chip" data-cmd="publications">publications</button>
+              <button type="button" class="cli-chip" data-cmd="contact">contact</button>
+              <button type="button" class="cli-chip" data-cmd="clear">clear</button>
+            </div>
+
+            <form id="cli-form" class="cli-form" autocomplete="off">
+              <label for="cli-input" class="cli-prompt">smz@bandung:~$</label>
+              <input
+                id="cli-input"
+                type="text"
+                class="cli-input"
+                placeholder="Ask Gemini AI about SmZ or type 'help'..."
+                aria-label="Terminal command input"
+                spellcheck="false"
+                autocapitalize="none"
+              >
+              <span class="cli-cursor" aria-hidden="true"></span>
+            </form>
+          </div>
+
+          <!-- Tab 2: Live Profile API JSON -->
+          <div id="panel-api" class="console-panel" role="tabpanel" aria-labelledby="tab-api" hidden>
+            <div class="api-toolbar">
+              <div class="api-meta">
+                <span class="http-badge">200 OK</span>
+                <span>application/json</span>
+              </div>
+
+              <span class="copy-wrap">
+                <button
+                  type="button"
+                  class="copy-button"
+                  command="--copy"
+                  commandfor="api-json-code"
+                  aria-label="Copy JSON profile payload"
+                >
+                  <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Copy JSON</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+
+            <pre class="api-pre" tabindex="0"><code id="api-json-code"></code></pre>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Bento Grid Metrics -->
+    <section id="metrics" class="section-block metrics-section" aria-labelledby="metrics-heading">
+      <div class="console-container">
+        <div class="section-head">
+          <p class="section-kicker">// telemetry.snapshot</p>
+          <h2 id="metrics-heading" class="section-title">Engineering Snapshot</h2>
+        </div>
+        <div id="metrics-grid" class="metrics-grid"></div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline & Education -->
+    <section id="experience" class="section-block" aria-labelledby="experience-heading">
+      <div class="console-container">
+        <div class="section-head">
+          <p class="section-kicker">// runtime.history</p>
+          <h2 id="experience-heading" class="section-title">Experience, Leadership &amp; Education</h2>
+          <p class="section-subtitle">
+            Internship delivery, student leadership at PPI Bartin and HIMATIF ULBI, and academic background.
+          </p>
+        </div>
+
+        <div class="experience-layout">
+          <div id="experience-timeline" class="timeline"></div>
+          <aside id="education-card" class="edu-card" aria-label="Education"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Showcase with System Architecture Modal -->
+    <section id="projects" class="section-block" aria-labelledby="projects-heading">
+      <div class="console-container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="section-kicker">// systems.catalog</p>
+            <h2 id="projects-heading" class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">
+              Select any project card to inspect Problem, Solution, Tech Stack, and its System Architecture Flow.
+            </p>
+          </div>
+          <div id="project-filters" class="filter-bar no-print" role="group" aria-label="Filter projects by category"></div>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Filterable Tech Stack Matrix -->
+    <section id="stack" class="section-block" aria-labelledby="stack-heading">
+      <div class="console-container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="section-kicker">// dependency.matrix</p>
+            <h2 id="stack-heading" class="section-title">Tech Stack Matrix</h2>
+            <p class="section-subtitle">
+              Technical capabilities across AI/ML, languages, frameworks, databases, cloud/WebAR, and QA management.
+            </p>
+          </div>
+          <div id="stack-filters" class="filter-bar no-print" role="group" aria-label="Filter tech stack by group"></div>
+        </div>
+
+        <div id="stack-grid" class="stack-grid"></div>
+      </div>
+    </section>
+
+    <!-- Authored Books -->
+    <section id="publications" class="section-block" aria-labelledby="publications-heading">
+      <div class="console-container">
+        <div class="section-head">
+          <p class="section-kicker">// published.docs</p>
+          <h2 id="publications-heading" class="section-title">Authored Books</h2>
+          <p class="section-subtitle">
+            Practical Go engineering books authored for undergraduate learners and developers.
+          </p>
+        </div>
+
+        <div id="publications-grid" class="pub-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer & Direct Contact -->
+  <footer id="contact" class="site-footer">
+    <div class="console-container">
+      <div id="contact-content"></div>
+    </div>
+  </footer>
+
+  <!-- Native Project Detail & Architecture Modal -->
+  <dialog id="project-modal" class="project-dialog" closedby="any" aria-labelledby="modal-project-title">
+    <div class="dialog-head">
+      <div>
+        <span id="modal-project-badge" class="project-badge"></span>
+        <h1 id="modal-project-title" class="dialog-title"></h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="Close project details" autofocus>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="dialog-body">
+      <div class="modal-grid">
+        <section class="modal-section-card" aria-labelledby="modal-problem-heading">
+          <h2 id="modal-problem-heading" class="modal-section-label">Problem</h2>
+          <p id="modal-problem-text"></p>
+        </section>
+
+        <section class="modal-section-card" aria-labelledby="modal-solution-heading">
+          <h2 id="modal-solution-heading" class="modal-section-label">Solution</h2>
+          <p id="modal-solution-text"></p>
+        </section>
+      </div>
+
+      <section class="arch-panel" aria-labelledby="modal-arch-heading">
+        <h2 id="modal-arch-heading" class="modal-section-label">System Architecture Flow</h2>
+        <p id="modal-arch-protocol" class="arch-protocol"></p>
+        <div id="modal-arch-diagram" class="arch-svg-wrap"></div>
+        <ul id="modal-arch-highlights" class="arch-highlights"></ul>
+      </section>
+
+      <section aria-labelledby="modal-stack-heading">
+        <h2 id="modal-stack-heading" class="modal-section-label">Tech Stack</h2>
+        <ul id="modal-tech-stack" class="tag-list"></ul>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- Live Toast for Placeholder Link Hints -->
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
