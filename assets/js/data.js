@@ -58,7 +58,7 @@ window.PORTFOLIO_DATA = {
       key: "ACADEMIC_GPA",
       value: "3.78 / 4.00",
       sub: "ULBI Teknik Informatika · 2023 - Present",
-      accent: "emerald",
+      accent: "blue",
     },
     {
       key: "CORE_FOCUS",
@@ -70,7 +70,7 @@ window.PORTFOLIO_DATA = {
       key: "AUTHORED_BOOKS",
       value: "2 Published Books",
       sub: "ISBN & QRCBN · Go Engineering Guides",
-      accent: "emerald",
+      accent: "blue",
     },
     {
       key: "QA_&_LEADERSHIP",

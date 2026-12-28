@@ -123,6 +123,73 @@
     );
   }
 
+  function iconExternalSvg() {
+    return svgEl(
+      "svg",
+      {
+        class: "icon-inline icon-external",
+        width: 14,
+        height: 14,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        "stroke-width": 1.9,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "aria-hidden": "true",
+      },
+      [
+        svgEl("path", { d: "M7 17 17 7" }),
+        svgEl("path", { d: "M7 7h10v10" }),
+      ]
+    );
+  }
+
+  function iconArrowRightSvg() {
+    return svgEl(
+      "svg",
+      {
+        class: "icon-inline icon-arrow-right",
+        width: 14,
+        height: 14,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        "stroke-width": 2,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "aria-hidden": "true",
+      },
+      [
+        svgEl("path", { d: "M5 12h14" }),
+        svgEl("path", { d: "m12 5 7 7-7 7" }),
+      ]
+    );
+  }
+
+  function iconDownloadSvg() {
+    return svgEl(
+      "svg",
+      {
+        class: "icon-inline",
+        width: 14,
+        height: 14,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        "stroke-width": 2,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "aria-hidden": "true",
+      },
+      [
+        svgEl("path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" }),
+        svgEl("polyline", { points: "7 10 12 15 17 10" }),
+        svgEl("line", { x1: 12, y1: 15, x2: 12, y2: 3 }),
+      ]
+    );
+  }
+
   // --------------------------------------------------------------------------
   // 2. Section Renderers
   // --------------------------------------------------------------------------
@@ -143,7 +210,7 @@
     ];
 
     container.replaceChildren(
-      el("h1", { className: "recruiter-name", text: `${profile.fullName} (${profile.handle})` }),
+      el("h2", { className: "recruiter-name", text: `${profile.fullName} (${profile.handle})` }),
       el("p", { className: "recruiter-role", text: profile.role }),
       el(
         "div",
@@ -164,7 +231,7 @@
       el("span", { text: profile.status }),
     ]);
 
-    const heading = el("h1", { className: "hero-title" }, [
+    const heading = el("h1", { id: "hero-heading", className: "hero-title" }, [
       profile.fullName,
       el("span", { className: "hero-handle", text: `(${profile.handle})` }),
     ]);
@@ -178,20 +245,26 @@
     const cvUrl = profile.links.cvUrl || "assets/docs/CV%20Sam.pdf";
     const cvDownloadName = profile.links.cvDownloadName || "CV-Muhammad-Haitsam-Izzuddin-Azman.pdf";
 
-    const downloadCvBtn = el("a", {
-      href: cvUrl,
-      download: cvDownloadName,
-      className: "btn btn-primary",
-      text: "Download CV (PDF)",
-    });
+    const downloadCvBtn = el(
+      "a",
+      {
+        href: cvUrl,
+        download: cvDownloadName,
+        className: "btn btn-primary",
+      },
+      [iconDownloadSvg(), el("span", { text: "Download CV (PDF)" })]
+    );
 
-    const openPdfBtn = el("a", {
-      href: cvUrl,
-      target: "_blank",
-      rel: "noopener noreferrer",
-      className: "btn btn-secondary",
-      text: "Open PDF ↗",
-    });
+    const openPdfBtn = el(
+      "a",
+      {
+        href: cvUrl,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        className: "btn btn-secondary",
+      },
+      [el("span", { text: "Open PDF" }), iconExternalSvg()]
+    );
 
     const contactBtn = el("a", {
       href: "#contact",
@@ -200,7 +273,7 @@
     });
 
     const githubBtn = bindExternalLink(
-      el("a", { className: "btn btn-ghost", text: "GitHub ↗" }),
+      el("a", { className: "btn btn-ghost" }, [el("span", { text: "GitHub" }), iconExternalSvg()]),
       profile.links.githubUrl,
       "GitHub URL"
     );
@@ -289,8 +362,8 @@
           : null;
 
       eduCard.replaceChildren(
-        el("p", { className: "edu-label", text: "// Education" }),
-        el("h3", { className: "edu-degree", text: education.degree }),
+        el("h3", { className: "edu-label", text: "Education" }),
+        el("p", { className: "edu-degree", text: education.degree }),
         el("p", {
           className: "edu-school",
           text: `${education.institution} · ${education.location} (${education.period})`,
@@ -327,6 +400,14 @@
           sibling.setAttribute("aria-pressed", sibling.textContent === category ? "true" : "false");
         }
         renderProjects(category);
+        const status = document.getElementById("filter-sr-status");
+        if (status) {
+          const count =
+            category === "All"
+              ? DATA.projects.length
+              : DATA.projects.filter((p) => p.categories.includes(category)).length;
+          status.textContent = `Showing ${count} project${count === 1 ? "" : "s"} for ${category}.`;
+        }
       });
       return btn;
     });
@@ -378,7 +459,7 @@
           ),
           el("div", { className: "project-footer" }, [
             el("span", { text: "Inspect Architecture Flow" }),
-            el("span", { "aria-hidden": "true", text: "->" }),
+            iconArrowRightSvg(),
           ]),
         ]
       );
@@ -407,6 +488,14 @@
           sibling.setAttribute("aria-pressed", sibling.textContent === groupName ? "true" : "false");
         }
         renderStack(groupName);
+        const status = document.getElementById("filter-sr-status");
+        if (status) {
+          const count =
+            groupName === "All"
+              ? DATA.techStack.length
+              : DATA.techStack.filter((g) => g.group === groupName).length;
+          status.textContent = `Showing ${count} tech stack group${count === 1 ? "" : "s"} for ${groupName}.`;
+        }
       });
       return btn;
     });
@@ -495,7 +584,7 @@
 
     const socialButtons = [
       bindExternalLink(
-        el("a", { className: "btn btn-secondary btn-sm", text: "GitHub ↗" }),
+        el("a", { className: "btn btn-secondary btn-sm" }, [el("span", { text: "GitHub" }), iconExternalSvg()]),
         profile.links.githubUrl,
         "GitHub URL"
       ),
@@ -504,7 +593,7 @@
     if (profile.links.linkedinUrl) {
       socialButtons.push(
         bindExternalLink(
-          el("a", { className: "btn btn-secondary btn-sm", text: "LinkedIn ↗" }),
+          el("a", { className: "btn btn-secondary btn-sm" }, [el("span", { text: "LinkedIn" }), iconExternalSvg()]),
           profile.links.linkedinUrl,
           "LinkedIn URL"
         )
@@ -516,21 +605,23 @@
       const waDigits = digits.startsWith("0") ? `62${digits.slice(1)}` : digits;
       const waHref = `https://wa.me/${waDigits}`;
       socialButtons.push(
-        el("a", {
-          href: waHref,
-          target: "_blank",
-          rel: "noopener noreferrer",
-          className: "btn btn-secondary btn-sm",
-          "aria-label": `Chat on WhatsApp (${profile.links.phone})`,
-          text: `WhatsApp · ${profile.links.phone} ↗`,
-        })
+        el(
+          "a",
+          {
+            href: waHref,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            className: "btn btn-secondary btn-sm",
+            "aria-label": `Chat on WhatsApp (${profile.links.phone})`,
+          },
+          [el("span", { text: `WhatsApp · ${profile.links.phone}` }), iconExternalSvg()]
+        )
       );
     }
 
     const panel = el("div", { className: "contact-panel" }, [
       el("div", {}, [
-        el("p", { className: "section-kicker", text: "// direct.contact" }),
-        el("h2", { className: "section-title", style: "margin-top:0.25rem;", text: "Let's Build Reliable Systems" }),
+        el("h2", { className: "section-title", text: "Let's Build Reliable Systems" }),
         el("p", {
           className: "section-subtitle",
           style: "margin-top:0.375rem;",
@@ -982,11 +1073,13 @@
             .filter(Boolean)
             .map((text, idx) => (idx === 0 ? { label: "[SmZ AI]", text } : { text }));
           await streamLines(wrapper, replyLines, runId, shouldAnimate);
+          announceCliStatus(`SmZ AI replied: ${replyLines.map((l) => l.text).join(" ").slice(0, 180)}`);
         } else {
           const fallbackLines = answerLocally(cleaned).map((text, idx) =>
             idx === 0 ? { label: "[Local Assistant]", text } : { text }
           );
           await streamLines(wrapper, fallbackLines, runId, shouldAnimate);
+          announceCliStatus(`Local assistant replied: ${fallbackLines.map((l) => l.text).join(" ").slice(0, 180)}`);
         }
         return;
       }
@@ -1013,10 +1106,17 @@
 
       if (result.clear) {
         output.replaceChildren();
+        announceCliStatus("Terminal output cleared.");
         return;
       }
 
       await streamLines(wrapper, result.lines, runId, shouldAnimate);
+      announceCliStatus(`Command ${cleaned} completed with ${result.lines.length} output lines.`);
+    }
+
+    function announceCliStatus(message) {
+      const sr = document.getElementById("cli-sr-status");
+      if (sr) sr.textContent = message;
     }
 
     // Boot greeting
@@ -1027,6 +1127,11 @@
       }),
       "Ask anything about SmZ in ID/EN via Gemini AI, type 'help', or click a chip below.",
     ]);
+
+    output.addEventListener("click", () => {
+      const selected = window.getSelection ? String(window.getSelection()) : "";
+      if (!selected) input.focus({ preventScroll: true });
+    });
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -1052,6 +1157,13 @@
           event.preventDefault();
           input.value = match;
         }
+      } else if (event.key === "Escape") {
+        if (input.value) {
+          input.value = "";
+        } else {
+          cancelActiveRun();
+          announceCliStatus("Active console command cancelled.");
+        }
       }
     });
 
@@ -1062,6 +1174,32 @@
         input.focus({ preventScroll: true });
       });
     }
+
+    // Global '/' shortcut to jump straight into the interactive terminal
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (document.documentElement.dataset.mode === "recruiter") return;
+      const modal = document.getElementById("project-modal");
+      if (modal && modal.open) return;
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      const cliTab = document.getElementById("tab-cli");
+      if (cliTab && cliTab.getAttribute("aria-selected") !== "true") {
+        cliTab.click();
+      }
+      input.scrollIntoView({ behavior: reduceMotionQuery.matches ? "auto" : "smooth", block: "center" });
+      input.focus({ preventScroll: true });
+    });
   }
 
   // --------------------------------------------------------------------------
@@ -1115,9 +1253,9 @@
 
     const paletteMap = {
       client: { stroke: "var(--accent-cyan)", badge: "CLIENT" },
-      backend: { stroke: "var(--accent-emerald)", badge: "API / GCF" },
+      backend: { stroke: "var(--accent-blue)", badge: "API / GCF" },
       service: { stroke: "var(--accent-cyan)", badge: "SERVICE / AI" },
-      data: { stroke: "var(--accent-emerald)", badge: "STORAGE" },
+      data: { stroke: "var(--accent-blue)", badge: "STORAGE" },
     };
 
     const defs = svgEl("defs", {}, [
@@ -1214,10 +1352,13 @@
     return svg;
   }
 
+  let lastModalTrigger = null;
+
   function openProjectModal(projectId) {
     const modal = document.getElementById("project-modal");
     const project = DATA.projects.find((item) => item.id === projectId);
     if (!modal || !project) return;
+    lastModalTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
     document.getElementById("modal-project-badge").textContent = project.role
       ? `${project.badge} · ${project.role}`
@@ -1251,9 +1392,13 @@
     const modal = document.getElementById("project-modal");
     if (!modal) return;
 
-    // Reset returnValue on close so stale button values never leak across openings
+    // Reset returnValue and guarantee focus returns to the invoking project card
     modal.addEventListener("close", () => {
       modal.returnValue = "";
+      if (lastModalTrigger && lastModalTrigger.isConnected && document.activeElement === document.body) {
+        lastModalTrigger.focus({ preventScroll: true });
+      }
+      lastModalTrigger = null;
     });
 
     // Fallback for browsers without <dialog closedby="any"> (e.g. Safari)
@@ -1551,6 +1696,7 @@
 
     if (!root.classList.contains("is-booting") || reduceMotion) {
       root.classList.remove("is-booting");
+      loader.hidden = true;
       loader.setAttribute("aria-hidden", "true");
       return;
     }
@@ -1568,6 +1714,7 @@
       setTimeout(() => {
         root.classList.remove("is-booting");
         loader.classList.remove("is-done");
+        loader.hidden = true;
       }, 320);
     }
 
@@ -1575,6 +1722,7 @@
       if (event.key === "Escape") dismiss();
     }
 
+    loader.hidden = false;
     loader.setAttribute("aria-hidden", "false");
     if (skipBtn) skipBtn.addEventListener("click", dismiss);
     window.addEventListener("keydown", onKeyDown);
@@ -1595,6 +1743,216 @@
     }
 
     timers.push(setTimeout(dismiss, 920));
+  }
+
+  // --------------------------------------------------------------------------
+  // 11. Scroll Progress Bar (2px edge under sticky navbar)
+  // --------------------------------------------------------------------------
+  function initScrollProgress() {
+    const bar = document.getElementById("scroll-progress-bar");
+    if (!bar) return;
+
+    let ticking = false;
+
+    function updateProgress() {
+      ticking = false;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+
+    function requestUpdate() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateProgress);
+      }
+    }
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate, { passive: true });
+    updateProgress();
+  }
+
+  // --------------------------------------------------------------------------
+  // 12. Section Target Highlight & Scrollspy Navigation
+  // --------------------------------------------------------------------------
+  function initNavigationEnhancements() {
+    const menuLinks = Array.from(document.querySelectorAll('#site-menu a[href^="#"]'));
+    const highlightClearTimers = new WeakMap();
+    let cancelPendingScrollWait = null;
+    let ignoreScrollspyUntil = 0;
+    const reduceMotion = window.matchMedia
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : { matches: false };
+
+    function setActiveLink(id) {
+      const navId = id === "recruiter-header" ? "overview" : id;
+      for (const link of menuLinks) {
+        if (link.getAttribute("href") === `#${navId}`) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }
+    }
+
+    function applyGlow(target) {
+      if (!target) return;
+      clearTimeout(highlightClearTimers.get(target));
+      target.classList.remove("is-target-highlight");
+      void target.offsetWidth;
+      target.classList.add("is-target-highlight");
+      highlightClearTimers.set(
+        target,
+        setTimeout(() => {
+          target.classList.remove("is-target-highlight");
+        }, 1400)
+      );
+    }
+
+    // Wait until smooth scroll truly finishes before firing the section glow
+    function scheduleHighlightAfterScroll(target) {
+      if (!target) return;
+      if (cancelPendingScrollWait) {
+        cancelPendingScrollWait();
+        cancelPendingScrollWait = null;
+      }
+
+      if (reduceMotion.matches) {
+        applyGlow(target);
+        return;
+      }
+
+      let finished = false;
+      let sawScroll = false;
+      let idleTimer = null;
+      let noScrollTimer = null;
+      let capTimer = null;
+      const supportsScrollEnd = "onscrollend" in window;
+
+      function cleanup() {
+        window.removeEventListener("scroll", onScroll);
+        if (supportsScrollEnd) window.removeEventListener("scrollend", done);
+        clearTimeout(idleTimer);
+        clearTimeout(noScrollTimer);
+        clearTimeout(capTimer);
+      }
+
+      function done() {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        if (cancelPendingScrollWait === cancel) cancelPendingScrollWait = null;
+        ignoreScrollspyUntil = Date.now() + 180;
+        applyGlow(target);
+      }
+
+      function cancel() {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        if (cancelPendingScrollWait === cancel) cancelPendingScrollWait = null;
+      }
+
+      function onScroll() {
+        sawScroll = true;
+        clearTimeout(noScrollTimer);
+        if (!supportsScrollEnd) {
+          clearTimeout(idleTimer);
+          idleTimer = setTimeout(done, 110);
+        }
+      }
+
+      cancelPendingScrollWait = cancel;
+      window.addEventListener("scroll", onScroll, { passive: true });
+      if (supportsScrollEnd) {
+        window.addEventListener("scrollend", done, { once: true });
+      }
+      // If user is already at the target position, no scroll event will fire
+      noScrollTimer = setTimeout(() => {
+        if (!sawScroll) done();
+      }, 120);
+      // Safety cap so highlight still fires on very long pages or interrupted scrolls
+      capTimer = setTimeout(done, 1500);
+    }
+
+    // Trigger highlight after scroll completes and ensure #overview scrolls to #recruiter-header in Recruiter View
+    for (const anchor of document.querySelectorAll('a[href^="#"]')) {
+      const href = anchor.getAttribute("href");
+      if (!href || href === "#" || href === "#main-content") continue;
+      anchor.addEventListener("click", (event) => {
+        const id = href.slice(1);
+        const isRecruiter = document.documentElement.dataset.mode === "recruiter";
+
+        if (id === "overview" && isRecruiter) {
+          event.preventDefault();
+          ignoreScrollspyUntil = Date.now() + 1500;
+          setActiveLink("overview");
+          scheduleHighlightAfterScroll(document.getElementById("recruiter-header"));
+          window.scrollTo({
+            top: 0,
+            behavior: reduceMotion.matches ? "auto" : "smooth",
+          });
+          return;
+        }
+
+        const target = document.getElementById(id);
+        if (!target) return;
+        ignoreScrollspyUntil = Date.now() + 1500;
+        setActiveLink(id);
+        scheduleHighlightAfterScroll(target);
+      });
+    }
+
+    // Scrollspy keeping navbar active link synchronized with visible section
+    const sections = menuLinks
+      .map((link) => document.getElementById(link.getAttribute("href").slice(1)))
+      .filter(Boolean);
+    const recruiterHeader = document.getElementById("recruiter-header");
+    if (recruiterHeader) sections.push(recruiterHeader);
+
+    if ("IntersectionObserver" in window && sections.length > 0) {
+      const visibilityMap = new Map();
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            visibilityMap.set(entry.target.id, entry.intersectionRatio);
+          }
+          if (Date.now() < ignoreScrollspyUntil || window.scrollY <= 24) return;
+          let bestId = "";
+          let bestRatio = 0;
+          for (const section of sections) {
+            const r = visibilityMap.get(section.id) || 0;
+            if (r > bestRatio) {
+              bestRatio = r;
+              bestId = section.id;
+            }
+          }
+          if (bestId && bestRatio > 0) {
+            setActiveLink(bestId);
+          }
+        },
+        {
+          rootMargin: "-18% 0px -48% 0px",
+          threshold: [0, 0.15, 0.35, 0.6],
+        }
+      );
+
+      for (const section of sections) {
+        observer.observe(section);
+      }
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (Date.now() >= ignoreScrollspyUntil && window.scrollY <= 24) {
+            setActiveLink("overview");
+          }
+        },
+        { passive: true }
+      );
+    }
   }
 
   // --------------------------------------------------------------------------
@@ -1620,5 +1978,7 @@
     initCopyButtons();
     initModeToggle();
     initNavbar();
+    initScrollProgress();
+    initNavigationEnhancements();
   });
 })();

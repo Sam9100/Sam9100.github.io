@@ -15,6 +15,8 @@
         document.documentElement.classList.add("is-booting");
         setTimeout(function () {
           document.documentElement.classList.remove("is-booting");
+          var b = document.getElementById("boot-loader");
+          if (b) b.hidden = true;
         }, 2500);
       }
     } catch (e) {}
@@ -46,7 +48,7 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309090b' stroke='%2310b981' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='700' fill='%2310b981'%3E%3E_%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2309090b' stroke='%233b82f6' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='700' fill='%2360a5fa'%3E%3E_%3C/text%3E%3C/svg%3E"
   >
 
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -79,7 +81,7 @@
 </head>
 <body>
   <!-- Console Boot Loader (only visible briefly in Console Mode when motion is allowed) -->
-  <div id="boot-loader" class="boot-loader no-print" aria-hidden="true">
+  <div id="boot-loader" class="boot-loader no-print" hidden aria-hidden="true">
     <div class="boot-card" role="status" aria-live="polite" aria-label="Loading SmZ portfolio console">
       <div class="boot-card-head">
         <div class="window-dots" aria-hidden="true">
@@ -143,7 +145,6 @@
           type="button"
           class="mode-toggle"
           aria-pressed="false"
-          aria-label="Toggle Recruiter light view"
         >
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -159,9 +160,17 @@
           download="CV-Muhammad-Haitsam-Izzuddin-Azman.pdf"
           class="btn btn-primary btn-sm nav-print-btn"
         >
-          Download CV
+          <svg class="icon-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Download CV</span>
         </a>
       </div>
+    </div>
+    <div class="scroll-progress no-print" aria-hidden="true">
+      <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
     </div>
   </header>
 
@@ -170,7 +179,7 @@
     <section id="recruiter-header" class="console-container recruiter-header" aria-label="Resume Summary"></section>
 
     <!-- Hero Section: Split Layout -->
-    <section id="overview" class="hero-section">
+    <section id="overview" class="hero-section" aria-labelledby="hero-heading">
       <div class="console-container hero-grid">
         <div id="hero-profile"></div>
 
@@ -222,12 +231,19 @@
             <div
               id="cli-output"
               class="cli-output"
+              tabindex="0"
               role="log"
-              aria-live="polite"
               aria-label="Terminal output"
             ></div>
+            <div id="cli-sr-status" class="sr-only" role="status" aria-live="polite"></div>
 
-            <div class="cli-quickbar" aria-label="Quick terminal commands">
+            <div class="cli-quickbar" role="group" aria-label="Quick terminal commands">
+              <button type="button" class="cli-chip cli-chip-ai" data-cmd="Ceritakan proyek AI di PT Pos">
+                <svg class="icon-inline" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/>
+                </svg>
+                <span>ask: PT Pos AI</span>
+              </button>
               <button type="button" class="cli-chip" data-cmd="help">help</button>
               <button type="button" class="cli-chip" data-cmd="whoami">whoami</button>
               <button type="button" class="cli-chip" data-cmd="experience">experience</button>
@@ -249,6 +265,7 @@
                 spellcheck="false"
                 autocapitalize="none"
               >
+              <kbd class="cli-kbd" aria-hidden="true" title="Press / to focus terminal">/</kbd>
               <span class="cli-cursor" aria-hidden="true"></span>
             </form>
           </div>
@@ -292,7 +309,6 @@
     <section id="metrics" class="section-block metrics-section" aria-labelledby="metrics-heading">
       <div class="console-container">
         <div class="section-head">
-          <p class="section-kicker">// telemetry.snapshot</p>
           <h2 id="metrics-heading" class="section-title">Engineering Snapshot</h2>
         </div>
         <div id="metrics-grid" class="metrics-grid"></div>
@@ -303,7 +319,6 @@
     <section id="experience" class="section-block" aria-labelledby="experience-heading">
       <div class="console-container">
         <div class="section-head">
-          <p class="section-kicker">// runtime.history</p>
           <h2 id="experience-heading" class="section-title">Experience, Leadership &amp; Education</h2>
           <p class="section-subtitle">
             Internship delivery, student leadership at PPI Bartin and HIMATIF ULBI, and academic background.
@@ -322,7 +337,6 @@
       <div class="console-container">
         <div class="section-head section-head-row">
           <div>
-            <p class="section-kicker">// systems.catalog</p>
             <h2 id="projects-heading" class="section-title">Featured Projects</h2>
             <p class="section-subtitle">
               Select any project card to inspect Problem, Solution, Tech Stack, and its System Architecture Flow.
@@ -331,6 +345,7 @@
           <div id="project-filters" class="filter-bar no-print" role="group" aria-label="Filter projects by category"></div>
         </div>
 
+        <div id="filter-sr-status" class="sr-only" role="status" aria-live="polite"></div>
         <div id="projects-grid" class="projects-grid"></div>
       </div>
     </section>
@@ -340,7 +355,6 @@
       <div class="console-container">
         <div class="section-head section-head-row">
           <div>
-            <p class="section-kicker">// dependency.matrix</p>
             <h2 id="stack-heading" class="section-title">Tech Stack Matrix</h2>
             <p class="section-subtitle">
               Technical capabilities across AI/ML, languages, frameworks, databases, cloud/WebAR, and QA management.
@@ -357,7 +371,6 @@
     <section id="publications" class="section-block" aria-labelledby="publications-heading">
       <div class="console-container">
         <div class="section-head">
-          <p class="section-kicker">// published.docs</p>
           <h2 id="publications-heading" class="section-title">Authored Books</h2>
           <p class="section-subtitle">
             Practical Go engineering books authored for undergraduate learners and developers.
@@ -381,7 +394,7 @@
     <div class="dialog-head">
       <div>
         <span id="modal-project-badge" class="project-badge"></span>
-        <h1 id="modal-project-title" class="dialog-title"></h1>
+        <h2 id="modal-project-title" class="dialog-title"></h2>
       </div>
       <form method="dialog">
         <button type="submit" class="dialog-close" aria-label="Close project details" autofocus>
@@ -393,25 +406,25 @@
     <div class="dialog-body">
       <div class="modal-grid">
         <section class="modal-section-card" aria-labelledby="modal-problem-heading">
-          <h2 id="modal-problem-heading" class="modal-section-label">Problem</h2>
+          <h3 id="modal-problem-heading" class="modal-section-label">Problem</h3>
           <p id="modal-problem-text"></p>
         </section>
 
         <section class="modal-section-card" aria-labelledby="modal-solution-heading">
-          <h2 id="modal-solution-heading" class="modal-section-label">Solution</h2>
+          <h3 id="modal-solution-heading" class="modal-section-label">Solution</h3>
           <p id="modal-solution-text"></p>
         </section>
       </div>
 
       <section class="arch-panel" aria-labelledby="modal-arch-heading">
-        <h2 id="modal-arch-heading" class="modal-section-label">System Architecture Flow</h2>
+        <h3 id="modal-arch-heading" class="modal-section-label">System Architecture Flow</h3>
         <p id="modal-arch-protocol" class="arch-protocol"></p>
-        <div id="modal-arch-diagram" class="arch-svg-wrap"></div>
+        <div id="modal-arch-diagram" class="arch-svg-wrap" tabindex="0" role="region" aria-label="Scrollable system architecture diagram"></div>
         <ul id="modal-arch-highlights" class="arch-highlights"></ul>
       </section>
 
       <section aria-labelledby="modal-stack-heading">
-        <h2 id="modal-stack-heading" class="modal-section-label">Tech Stack</h2>
+        <h3 id="modal-stack-heading" class="modal-section-label">Tech Stack</h3>
         <ul id="modal-tech-stack" class="tag-list"></ul>
       </section>
     </div>
