@@ -209,6 +209,31 @@
       ...(links.linkedinUrl ? [`LinkedIn: ${links.linkedinUrl}`] : []),
     ];
 
+    const cvUrl = links.cvUrl || "assets/docs/CV%20Sam.pdf";
+    const cvDownloadName = links.cvDownloadName || "CV-Muhammad-Haitsam-Izzuddin-Azman.pdf";
+
+    const recruiterActions = el("div", { className: "recruiter-actions no-print" }, [
+      el(
+        "a",
+        {
+          href: cvUrl,
+          download: cvDownloadName,
+          className: "btn btn-primary btn-sm",
+        },
+        [iconDownloadSvg(), el("span", { text: "Download CV (PDF)" })]
+      ),
+      el(
+        "a",
+        {
+          href: cvUrl,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          className: "btn btn-secondary btn-sm",
+        },
+        [el("span", { text: "Open PDF" }), iconExternalSvg()]
+      ),
+    ]);
+
     container.replaceChildren(
       el("h2", { className: "recruiter-name", text: `${profile.fullName} (${profile.handle})` }),
       el("p", { className: "recruiter-role", text: profile.role }),
@@ -217,7 +242,8 @@
         { className: "recruiter-meta" },
         metaItems.map((item) => el("span", { text: item }))
       ),
-      el("p", { className: "recruiter-pitch", text: profile.pitch })
+      el("p", { className: "recruiter-pitch", text: profile.pitch }),
+      recruiterActions
     );
   }
 
@@ -628,7 +654,7 @@
           text: `${profile.status} · ${profile.location}`,
         }),
       ]),
-      el("div", { style: "display:flex;flex-direction:column;gap:0.75rem;align-items:flex-start;" }, [
+      el("div", { className: "contact-actions" }, [
         emailBox,
         el("div", { className: "social-links no-print" }, socialButtons),
       ]),
@@ -1671,6 +1697,10 @@
       observer.observe(header);
     } else {
       window.addEventListener("resize", () => syncNavbar(true));
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => syncNavbar(true));
     }
 
     syncNavbar(true);
