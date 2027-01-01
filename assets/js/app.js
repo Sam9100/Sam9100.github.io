@@ -1805,6 +1805,45 @@
   }
 
   // --------------------------------------------------------------------------
+  // 11b. Floating Back-to-Top Button
+  // --------------------------------------------------------------------------
+  function initBackToTop() {
+    const btn = document.getElementById("back-to-top");
+    if (!btn) return;
+
+    const reduceMotion = window.matchMedia
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : { matches: false };
+
+    let ticking = false;
+
+    function updateVisibility() {
+      ticking = false;
+      const shouldShow = window.scrollY > 320;
+      btn.classList.toggle("is-visible", shouldShow);
+      btn.setAttribute("tabindex", shouldShow ? "0" : "-1");
+    }
+
+    function requestUpdate() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateVisibility);
+      }
+    }
+
+    btn.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: reduceMotion.matches ? "auto" : "smooth",
+      });
+    });
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate, { passive: true });
+    updateVisibility();
+  }
+
+  // --------------------------------------------------------------------------
   // 12. Section Target Highlight & Scrollspy Navigation
   // --------------------------------------------------------------------------
   function initNavigationEnhancements() {
@@ -2009,6 +2048,7 @@
     initModeToggle();
     initNavbar();
     initScrollProgress();
+    initBackToTop();
     initNavigationEnhancements();
   });
 })();
