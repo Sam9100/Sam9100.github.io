@@ -10,7 +10,13 @@
   if (!DATA) return;
 
   const MODE_STORAGE_KEY = "smz-portfolio-mode";
+  const CV_CACHE_BUST = "20270101";
   const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function withCacheBust(url) {
+    if (!url || /^https?:\/\//i.test(url) || url.includes("?v=")) return url;
+    return `${url}${url.includes("?") ? "&" : "?"}v=${CV_CACHE_BUST}`;
+  }
   const PLACEHOLDER_RE = /^\[.+\]$/;
 
   let toastTimer = null;
@@ -209,7 +215,7 @@
       ...(links.linkedinUrl ? [`LinkedIn: ${links.linkedinUrl}`] : []),
     ];
 
-    const cvUrl = links.cvUrl || "assets/docs/CV%20Sam.pdf";
+    const cvUrl = withCacheBust(links.cvUrl || "assets/docs/CV%20Sam.pdf");
     const cvDownloadName = links.cvDownloadName || "CV-Muhammad-Haitsam-Izzuddin-Azman.pdf";
 
     const recruiterActions = el("div", { className: "recruiter-actions no-print" }, [
@@ -268,7 +274,7 @@
       el("span", { text: `${profile.education.degree} @ ULBI` }),
     ]);
 
-    const cvUrl = profile.links.cvUrl || "assets/docs/CV%20Sam.pdf";
+    const cvUrl = withCacheBust(profile.links.cvUrl || "assets/docs/CV%20Sam.pdf");
     const cvDownloadName = profile.links.cvDownloadName || "CV-Muhammad-Haitsam-Izzuddin-Azman.pdf";
 
     const downloadCvBtn = el(
@@ -1549,7 +1555,7 @@
     const metaTheme = document.querySelector('meta[name="theme-color"]');
 
     if (navCvLink && DATA.profile.links.cvUrl) {
-      navCvLink.setAttribute("href", DATA.profile.links.cvUrl);
+      navCvLink.setAttribute("href", withCacheBust(DATA.profile.links.cvUrl));
       if (DATA.profile.links.cvDownloadName) {
         navCvLink.setAttribute("download", DATA.profile.links.cvDownloadName);
       }
@@ -1819,7 +1825,8 @@
 
     function updateVisibility() {
       ticking = false;
-      const shouldShow = window.scrollY > 320;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      const shouldShow = scrollTop > 200;
       btn.classList.toggle("is-visible", shouldShow);
       btn.setAttribute("tabindex", shouldShow ? "0" : "-1");
     }
@@ -1840,6 +1847,8 @@
 
     window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", requestUpdate, { passive: true });
+    window.addEventListener("load", updateVisibility);
+    window.addEventListener("pageshow", updateVisibility);
     updateVisibility();
   }
 
